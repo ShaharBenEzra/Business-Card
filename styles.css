@@ -17,9 +17,9 @@ h2{
   padding: 15px 10px;
   text-align: center;
   color: #D1B57C;
-  font-size:26px;
+  font-size:22px;
   font-variant: small-caps;
-  background: rgba(255,255,255,10); /*rgba(146, 147, 147, .8)*/
+  background: rgba(255,255,255,.1); /*rgba(146, 147, 147, .8)*/
   text-shadow: 0 2px 3px rgba(0,0,0,.3);
   animation: fadeInOnly .5s ease-in-out;
   box-shadow: 0 3px 2px rgba(0,0,0,.1);
@@ -72,7 +72,7 @@ body{
 			background: #EEE;
 		}	
 		.top{
-			padding-bottom: 150px;
+			padding-bottom: 172px;
 		}
 		.img-container img{
 			height: 150px;
@@ -154,7 +154,7 @@ body{
 			padding-top: 7px;
 		}
 		.icon-description a {
-			margin-right: 25px; 
+			margin: 0 12px;
 			color: #D1B57C; 
 		}
 		  
@@ -190,21 +190,28 @@ body{
 		}
 		.list li{
 			list-style: none;
-			background: rgba(255,255,255,10);
+			background: rgba(255,255,255,.1);
 			display: block;
 			border-bottom: 1px solid rgba(75,75,75,.080);
 			font-size: 17px;
 		}
-		.list li a{
+		.list li button{
 			display: block;
+			width: 100%;
+			border: 0;
+			background: none;
 			text-decoration: none;
 			padding: 15px 10px;
 			color: #888;
 			font-variant: small-caps;
 			font-weight: 500;
+			font-size: inherit;
+			font-family: inherit;
+			text-align: left;
+			cursor: pointer;
 			text-shadow: 0 1px 2px rgba(75, 75, 75, .1);
 		}
-.list li a i{
+.list li button i{
   color:#D1B57C;
   padding-right:5px;
 }
@@ -227,7 +234,7 @@ body{
 		/*.list li:nth-child(2n+1){
 			background: #FAFAFA;
 		}*/
-		.list li a:hover{
+		.list li button:hover{
 			background: rgba(0,0,0,.4);
 			color: #FFF !important;
 		}
@@ -292,8 +299,9 @@ body{
 			z-index: 10;
 			display: none;
 			animation: fadeIn .5s ease-in-out;
-			overflow: scroll;
-      overflow-x:hidden;
+			overflow-y: auto;
+			overflow-x: hidden;
+			width: 100%;
 		}
 		.list-border li{
 			list-style: none;
@@ -308,9 +316,11 @@ body{
 		}
 
 		.col-xs-5 img {
-			width: 220px;
-			height: 150px;
+			display: block;
+			width: 100%;
+			height: 190px;
 			object-fit: cover;
+			border-radius: 3px;
 		  }
 		  
 		@keyframes fadeIn{
@@ -408,45 +418,46 @@ body{
 			margin-top: 20px;
 		}
 		.profile li strong{
-			color: #56b880;
-			font-weight: 200;
+			color: #B8975A;
+			font-weight: 600;
 		}
 		.profile p{
 			margin: 10px;
 			padding: 10px;
 			color: #777;
 		}
-		.movies p{
+		.education p{
 			padding: 10px;
 			margin: 10px;
 			color: #888;
 		}
-		.movies li a{
+		.education li a{
 			text-decoration: none;
 		}
-		.movies li span{
+		.education li span{
 			color: rgba(75,75,75,.8);
 		}
 		::-webkit-scrollbar{
-			width: 8px;
+			width: 6px;
 		}
 		::-webkit-scrollbar-track{
 			background: #EEE;
 		}
 		::-webkit-scrollbar-thumb{
-			background: #000;
+			background: #C4C4C4;
+			border-radius: 3px;
 		}
 		::-webkit-scrollbar-button{
-			background: #CCC;
+			display: none;
 		}
 		::-webkit-scrollbar-corner{
 			background: #EEE;
 		}
-		.trivia p{
+		.experience p{
 			padding: 10px;
 			margin: 10px;
 		}
-		.awards p{
+		.military p{
 			padding: 10px;
 			margin: 10px;
 		}
@@ -455,6 +466,9 @@ body{
 			position: absolute;
 			top:10px;
 			left:5px;
+			border: 0;
+			background: none;
+			padding: 0;
 			cursor: pointer;
 			text-align: center;
 			/*background: #92C7C7;
@@ -470,7 +484,7 @@ body{
 		    -o-transition: all 0.3s;
 		    transition: all 0.3s;
 		}
-		a.btn-close i{
+		button.btn-close i{
 			color: rgba(0, 0, 0, .4);
 		}
 		.btn-close:hover{
@@ -528,8 +542,8 @@ body{
 		.gallery li{
 			margin: 10px 10px 10px 15px;
 		}
-		.quotes p{
-			color: rgba(203,202,202,.8);
+		.hobbies p{
+			color: #888;
 			padding: 10px;
 			margin: 10px 10px 0 10px;
 			animation: fadeInUp .8s ease-in-out;
@@ -547,13 +561,141 @@ body{
 		}
 		
 		.social-icons i {
-			font-size: 24px; 
-			color: #3b5998; 
+			font-size: 24px;
+			color: #B8975A;
 		}
-		
+
 		.social-icons a:hover i {
-			color: #0077b5; 
-		
+			color: #888;
+
+		}
+
+		/* links inside the panels follow the card's gold */
+		.list-content a{
+			color: #B8975A;
+			text-decoration: none;
+		}
+		.list-content a:hover{
+			color: #888;
+		}
+		.experience p{
+			color: #888;
+		}
+		/* short bullet lists inside a white box */
+		.list-border .points{
+			margin: 6px 0 0 0;
+		}
+		.list-border .points li{
+			list-style: disc;
+			margin: 0 0 4px 18px;
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			background: none;
+			animation: none;
+		}
+		.list-border .gap{
+			display: block;
+			margin-top: 14px;
+		}
+		/* hobbies gallery: title on the left, album icon on the right */
+		.gallery li{
+			margin: 10px 15px;
+		}
+		.gallery h6{
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin: 10px 2px 0;
+		}
+		.gallery h6 br{
+			display: none;
+		}
+		.gallery h6 a i{
+			font-size: 20px;
 		}
 
 
+
+		/* centering that does not depend on the card being 350px wide */
+		.img-container img{
+			left: 0;
+			display: block;
+			margin: 0 auto;
+		}
+		.img-rounded img{
+			display: block;
+			margin: 0 auto 20px;
+		}
+		.description{
+			left: 0;
+			width: 100%;
+			box-sizing: border-box;
+		}
+		/* touch targets */
+		.icon-description a{
+			display: inline-block;
+			margin: 0 8px;
+			padding: 6px 8px;
+			font-size: 22px;
+		}
+		.btn-close{
+			top: 6px;
+			left: 4px;
+			width: 44px;
+			height: 44px;
+			line-height: 44px;
+		}
+		.gallery h6 a{
+			padding: 6px;
+		}
+
+		/* phones: the card is the whole screen */
+		@media (max-width: 600px){
+			html, body{
+				margin: 0;
+				background: #EEE;
+			}
+			body{
+				font-size: 15px;
+			}
+			.card{
+				width: 100%;
+				margin: 0;
+				box-shadow: none;
+			}
+			.front{
+				display: flex;
+				flex-direction: column;
+				min-height: 100vh;
+				min-height: 100dvh;
+			}
+			.list{
+				flex: 1;
+				display: flex;
+			}
+			.list ul{
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+			}
+			.list li{
+				flex: 1;
+				display: flex;
+				max-height: 84px;
+				font-size: 19px;
+			}
+			.list li button{
+				padding: 15px 16px;
+			}
+			.list-content{
+				position: fixed;
+				top: 0;
+				right: 0;
+				bottom: 0;
+				left: 0;
+			}
+			.col-xs-5 img{
+				height: 210px;
+			}
+		}
